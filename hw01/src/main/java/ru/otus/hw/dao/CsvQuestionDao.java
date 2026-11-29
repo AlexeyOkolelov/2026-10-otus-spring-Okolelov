@@ -32,7 +32,6 @@ public class CsvQuestionDao implements QuestionDao {
             if (inputStream == null) {
                 throw new QuestionReadException(FILE_NOT_FOUND_IN_RESOURCES + fileName);
             }
-
             List<QuestionDto> questionDtoList = new CsvToBeanBuilder<QuestionDto>(
                     new InputStreamReader(inputStream, StandardCharsets.UTF_8))
                     .withType(QuestionDto.class)
@@ -45,6 +44,8 @@ public class CsvQuestionDao implements QuestionDao {
                     .map(QuestionDto::toDomainObject)
                     .toList();
 
+        } catch (QuestionReadException e) {
+            throw e;
         } catch (Exception e) {
             throw new QuestionReadException(ERROR_READING_QUESTIONS, e);
         }
