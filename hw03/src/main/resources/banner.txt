@@ -1,0 +1,8 @@
+${AnsiColor.BRIGHT_RED}
+ _____ _____ ____ _____
+|_   _| ____/ ___|_   _|
+  | | |  _| \___ \ | |
+  | | | |___ ___) || |
+  |_| |_____|____/ |_|
+${AnsiColor.BRIGHT_YELLOW}
+:: Spring Boot :: (v${spring-boot.version})
