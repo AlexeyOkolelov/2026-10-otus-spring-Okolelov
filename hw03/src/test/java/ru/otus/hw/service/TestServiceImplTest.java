@@ -19,8 +19,6 @@ class TestServiceImplTest {
 
     public static final String TEST_QUESTION = "This is a test?";
 
-    public static final String PLEASE_ANSWER_THE_QUESTIONS_BELOW = "Please answer the questions below";
-
     public static final String FIRST_NAME = "Ivan";
 
     public static final String LAST_NAME = "Ivanov";
@@ -29,7 +27,13 @@ class TestServiceImplTest {
 
     public static final String ANSWER_YES = "Yes";
 
-    private IOService ioService;
+    private static final String PLEASE_ANSWER_QUESTIONS_KEY = "TestService.answer.the.questions";
+
+    public static final String PLEASE_INPUT_YOUR_ANSWER_KEY = "TestService.input.your.answer";
+
+    public static final String INVALID_INPUT_PLEASE_ENTER_A_NUMBER_BETWEEN_KEY = "TestService.invalid.input";
+
+    private LocalizedIOService ioService;
 
     private QuestionDao questionDao;
 
@@ -41,8 +45,9 @@ class TestServiceImplTest {
 
     @BeforeEach
     void setUp() {
-        ioService = mock(IOService.class);
+        ioService = mock(LocalizedIOService.class);
         questionDao = mock(QuestionDao.class);
+
         testService = new TestServiceImpl(ioService, questionDao);
 
         student = new Student(FIRST_NAME, LAST_NAME);
@@ -57,16 +62,23 @@ class TestServiceImplTest {
 
         when(questionDao.findAll()).thenReturn(List.of(question));
 
-        when(ioService.readIntForRangeWithPrompt(anyInt(), anyInt(), anyString(), anyString()))
+        when(ioService.readIntForRangeWithPromptLocalized(anyInt(), anyInt(), anyString(), anyString()))
                 .thenReturn(2);
 
         testService.executeTestFor(student);
 
         verify(ioService, times(3)).printLine("");
-        verify(ioService).printFormattedLine(PLEASE_ANSWER_THE_QUESTIONS_BELOW);
+        verify(ioService).printLineLocalized(PLEASE_ANSWER_QUESTIONS_KEY);
         verify(ioService).printLine(TEST_QUESTION);
         verify(ioService).printFormattedLine("%d. %s", 1, ANSWER_NO);
         verify(ioService).printFormattedLine("%d. %s", 2, ANSWER_YES);
+
+        verify(ioService).readIntForRangeWithPromptLocalized(
+                eq(1),
+                eq(2),
+                eq(PLEASE_INPUT_YOUR_ANSWER_KEY),
+                eq(INVALID_INPUT_PLEASE_ENTER_A_NUMBER_BETWEEN_KEY)
+        );
     }
 
     @Test
@@ -75,7 +87,7 @@ class TestServiceImplTest {
 
         when(questionDao.findAll()).thenReturn(List.of(question));
 
-        when(ioService.readIntForRangeWithPrompt(anyInt(), anyInt(), anyString(), anyString()))
+        when(ioService.readIntForRangeWithPromptLocalized(anyInt(), anyInt(), anyString(), anyString()))
                 .thenReturn(2);
 
         TestResult result = testService.executeTestFor(student);

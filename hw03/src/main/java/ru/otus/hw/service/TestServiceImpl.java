@@ -13,10 +13,11 @@ import java.util.List;
 @RequiredArgsConstructor
 public class TestServiceImpl implements TestService {
 
-    public static final String PLEASE_INPUT_YOUR_ANSWER = "Please input your answer:";
+    private static final String PLEASE_ANSWER_QUESTIONS_KEY = "TestService.answer.the.questions";
 
-    public static final String INVALID_INPUT_PLEASE_ENTER_A_NUMBER_BETWEEN =
-            "Invalid input. Please enter a number between 1 and ";
+    private static final String PLEASE_INPUT_YOUR_ANSWER_KEY = "TestService.input.your.answer";
+
+    private static final String INVALID_INPUT_PLEASE_ENTER_A_NUMBER_BETWEEN_KEY = "TestService.invalid.input";
 
     private final LocalizedIOService ioService;
 
@@ -25,7 +26,7 @@ public class TestServiceImpl implements TestService {
     @Override
     public TestResult executeTestFor(Student student) {
         ioService.printLine("");
-        ioService.printLineLocalized("TestService.answer.the.questions");
+        ioService.printLineLocalized(PLEASE_ANSWER_QUESTIONS_KEY);
         var questions = questionDao.findAll();
         var testResult = new TestResult(student);
 
@@ -37,11 +38,11 @@ public class TestServiceImpl implements TestService {
                 ioService.printFormattedLine("%d. %s", i + 1, answers.get(i).text());
             }
             ioService.printLine("");
-            int userAnswerIndex = ioService.readIntForRangeWithPrompt(
+            int userAnswerIndex = ioService.readIntForRangeWithPromptLocalized(
                     1,
                     answers.size(),
-                    PLEASE_INPUT_YOUR_ANSWER,
-                    INVALID_INPUT_PLEASE_ENTER_A_NUMBER_BETWEEN + answers.size()
+                    PLEASE_INPUT_YOUR_ANSWER_KEY,
+                    INVALID_INPUT_PLEASE_ENTER_A_NUMBER_BETWEEN_KEY
             );
             var isAnswerValid = answers.get(userAnswerIndex - 1).isCorrect();
             testResult.applyAnswer(question, isAnswerValid);
