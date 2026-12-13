@@ -2,6 +2,9 @@ package ru.otus.hw.dao;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import ru.otus.hw.config.TestFileNameProvider;
 import ru.otus.hw.domain.Question;
 
@@ -11,6 +14,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+@SpringBootTest
 @DisplayName("Дао для чтения вопросов из CSV")
 class CsvQuestionDaoTest {
 
@@ -22,18 +26,14 @@ class CsvQuestionDaoTest {
 
     public static final String TEST_QUESTION_2 = "Test question 2?";
 
-    public static final String TEST_FILE = "test-questions.csv";
+    @Autowired
+    private CsvQuestionDao csvQuestionDao;
 
     @Test
     @DisplayName("должен успешно читать вопросы из тестового файла ресурсов")
     void shouldReadQuestionsFromTestFile() {
-        TestFileNameProvider fileNameProvider = mock(TestFileNameProvider.class);
 
-        when(fileNameProvider.getTestFileName()).thenReturn(TEST_FILE);
-
-        CsvQuestionDao questionDao = new CsvQuestionDao(fileNameProvider);
-
-        List<Question> questions = questionDao.findAll();
+        List<Question> questions = csvQuestionDao.findAll();
 
         assertThat(questions).hasSize(2);
 

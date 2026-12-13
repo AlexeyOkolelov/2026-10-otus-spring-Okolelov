@@ -3,7 +3,9 @@ package ru.otus.hw.service;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import ru.otus.hw.dao.QuestionDao;
 import ru.otus.hw.domain.Answer;
 import ru.otus.hw.domain.Question;
@@ -15,7 +17,7 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
 
-@SpringBootTest(properties = "spring.shell.interactive.enabled=false")
+@SpringBootTest
 @DisplayName("Сервис тестирования")
 class TestServiceImplTest {
 
@@ -35,10 +37,13 @@ class TestServiceImplTest {
 
     public static final String INVALID_INPUT_PLEASE_ENTER_A_NUMBER_BETWEEN_KEY = "TestService.invalid.input";
 
+    @MockitoBean
     private LocalizedIOService ioService;
 
+    @MockitoBean
     private QuestionDao questionDao;
 
+    @Autowired
     private TestServiceImpl testService;
 
     private Student student;
@@ -47,11 +52,6 @@ class TestServiceImplTest {
 
     @BeforeEach
     void setUp() {
-        ioService = mock(LocalizedIOService.class);
-        questionDao = mock(QuestionDao.class);
-
-        testService = new TestServiceImpl(ioService, questionDao);
-
         student = new Student(FIRST_NAME, LAST_NAME);
         Answer wrongAnswer = new Answer(ANSWER_NO, false);
         Answer rightAnswer = new Answer(ANSWER_YES, true);
