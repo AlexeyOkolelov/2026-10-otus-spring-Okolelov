@@ -11,27 +11,4 @@ values ('BookTitle_1', 1), ('BookTitle_2', 2), ('BookTitle_3', 3);
 insert into books_genres(book_id, genre_id)
 values (1, 1),   (1, 2),
        (2, 3),   (2, 4),
-       (3, 5),   (3, 6);create table authors (
-                                                 id bigserial,
-                                                 full_name varchar(255),
-                                                 primary key (id)
-                        );
-
-create table genres (
-                        id bigserial,
-                        name varchar(255),
-                        primary key (id)
-);
-
-create table books (
-                       id bigserial,
-                       title varchar(255),
-                       author_id bigint references authors (id) on delete cascade,
-                       primary key (id)
-);
-
-create table books_genres (
-                              book_id bigint references books(id) on delete cascade,
-                              genre_id bigint references genres(id) on delete cascade,
-                              primary key (book_id, genre_id)
-);
+       (3, 5),   (3, 6);
