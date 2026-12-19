@@ -1,6 +1,8 @@
 spring:
   datasource:
-    url: jdbc:h2:mem:testdb
+    url: jdbc:h2:mem:maindb
+  liquibase:
+    enabled: false
   sql:
     init:
       mode: always
